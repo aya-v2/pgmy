@@ -1,4 +1,4 @@
-# 🐘 PostgreSQL to MySQL / MariaDB Schema Converter 🐬
+# 🐘PostgreSQL to MySQL / MariaDB Schema Converter🐬
 
 [![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
