@@ -84,4 +84,3 @@ mysql -u root -p my_mysql_db < mysql_schema.sql
 ## 📝 License
 
 This project is open-source and available under the [MIT License](LICENSE).
-```
