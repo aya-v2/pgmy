@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-PostgreSQL to MySQL / MariaDB Schema Converter
-Converts pg_dump schema exports to standard MySQL syntax.
+PGMY - PostgreSQL to MySQL / MariaDB Schema Converter
+Multi-Interface: CLI + Desktop GUI + Web Support.
 
 Usage:
-    python pg_to_mysql.py <input.sql> [output.sql]
+    python pgmy.py                 # Launches the Desktop GUI
+    python pgmy.py --gui           # Explicitly launches the GUI
+    python pgmy.py <in.sql> [out]  # Runs in CLI mode
 """
 
 import sys
@@ -81,7 +83,7 @@ def clean_col_def(col_name: str, def_str: str, is_auto_inc: bool) -> str:
     return def_str.strip()
 
 
-def convert_postgres_to_mysql(sql_content: str, source_filename: str) -> str:
+def convert_postgres_to_mysql(sql_content: str, source_filename: str = "input.sql") -> str:
     # 1. Parse Tables
     table_pattern = re.compile(r'CREATE TABLE (?:[\w"]+\.)?["`]?(\w+)["`]?\s*\((.*?)\);', re.DOTALL)
     tables = {}
@@ -169,7 +171,7 @@ def convert_postgres_to_mysql(sql_content: str, source_filename: str) -> str:
     out = [
         "-- --------------------------------------------------------",
         "-- MySQL / MariaDB Schema Dump",
-        f"-- Converted from PostgreSQL dump: {source_filename}",
+        f"-- Converted with PGMY from: {source_filename}",
         "-- --------------------------------------------------------\n",
         "SET FOREIGN_KEY_CHECKS = 0;",
         "SET SQL_MODE = \"NO_AUTO_VALUE_ON_ZERO\";",
@@ -244,24 +246,43 @@ def convert_postgres_to_mysql(sql_content: str, source_filename: str) -> str:
 
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: python pg_to_mysql.py <input_file.sql> [output_file.sql]")
-        sys.exit(1)
+    args = sys.argv[1:]
 
-    input_path = Path(sys.argv[1])
+    # Help
+    if "-h" in args or "--help" in args:
+        print("PGMY - PostgreSQL to MySQL / MariaDB Schema Converter")
+        print("\nUsage:")
+        print("  py pgmy.py                      # Launch the Desktop GUI")
+        print("  py pgmy.py --gui                # Launch the Desktop GUI")
+        print("  py pgmy.py <input.sql> [output] # Run in CLI mode")
+        sys.exit(0)
+
+    # Launch GUI if no args or --gui / -g flag
+    if len(args) == 0 or args[0] in ("--gui", "-g"):
+        try:
+            from pgmyUI import PgToMysqlGUI
+            app = PgToMysqlGUI()
+            app.mainloop()
+        except ImportError:
+            import subprocess
+            subprocess.run([sys.executable, str(Path(__file__).parent / "pgmyUI.py")])
+        sys.exit(0)
+
+    # CLI Mode
+    input_path = Path(args[0])
     if not input_path.exists():
         print(f"Error: File '{input_path}' not found.", file=sys.stderr)
         sys.exit(1)
 
-    output_path = Path(sys.argv[2]) if len(sys.argv) > 2 else input_path.with_name(f"{input_path.stem}_mysql.sql")
+    output_path = Path(args[1]) if len(args) > 1 else input_path.with_name(f"{input_path.stem}_mysql.sql")
 
     print(f"Reading '{input_path}'...")
-    content = input_path.read_text(encoding='utf-8')
+    content = input_path.read_text(encoding='utf-8', errors='ignore')
 
     converted_sql = convert_postgres_to_mysql(content, input_path.name)
     output_path.write_text(converted_sql, encoding='utf-8')
 
-    print(f"Success! Output written to '{output_path}'.")
+    print(f"Success! Converted output written to '{output_path}'.")
 
 
 if __name__ == '__main__':
