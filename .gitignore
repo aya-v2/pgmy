@@ -1,0 +1,18 @@
+# Python build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Inno Setup output
+dist_installer/
+
+# Environment
+.venv/
+env/
+venv/
