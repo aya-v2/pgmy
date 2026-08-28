@@ -1,86 +1,120 @@
-# 🐘PostgreSQL to MySQL/MariaDB Schema Converter🐬
+<div align="center">
+  <img src="icon.svg" width="128" height="128" alt="PGMY Logo">
+  <h1>PGMY</h1>
+  <p><b>PostgreSQL to MySQL / MariaDB Schema Converter</b></p>
 
-[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)]()
-
-A lightweight, standalone Python CLI tool to convert PostgreSQL (`pg_dump`) DDL schema exports into clean, valid MySQL / MariaDB SQL scripts.
-
----
-
-## Features
-
-- **Zero External Dependencies**: Built entirely using Python's standard library (`re`, `sys`, `pathlib`).
-- **Sequences & Auto Increment**: Automatically detects PostgreSQL `nextval()` sequences and converts them to `AUTO_INCREMENT`.
-- **Constraint Handling**:
-  - Primary Keys (`PRIMARY KEY`)
-  - Unique Keys (`UNIQUE KEY`)
-  - Secondary Indexes (`KEY` / `INDEX`)
-  - Foreign Key constraints (`FOREIGN KEY`) with cascading rules (`ON DELETE CASCADE`, `ON DELETE SET NULL`, `RESTRICT`).
-- **Postgres Syntax Stripping**: Removes Postgres-specific type casts (e.g., `'SIEGE'::character varying`, `'0'::numeric`, `::regclass`).
-- **Safe Import Headers**: Wraps the output with `SET FOREIGN_KEY_CHECKS = 0;`, transactions (`START TRANSACTION;` / `COMMIT;`), and `utf8mb4_unicode_ci` collations.
+  <p>
+    <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white" alt="Python 3.8+"></a>
+    <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/postgresql-12%2B-336791?logo=postgresql&logoColor=white" alt="PostgreSQL"></a>
+    <a href="https://www.mysql.com/"><img src="https://img.shields.io/badge/mysql-5.7%20%7C%208.0%2B-00758F?logo=mysql&logoColor=white" alt="MySQL"></a>
+    <a href="https://mariadb.org/"><img src="https://img.shields.io/badge/mariadb-10.3%2B-C0765A?logo=mariadb&logoColor=white" alt="MariaDB"></a>
+    <img src="https://img.shields.io/badge/dependencies-zero-brightgreen" alt="Zero Dependencies">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f39c12" alt="MIT License"></a>
+  </p>
+</div>
 
 ---
 
-## Type Conversion Mapping
+## What is PGMY?
 
-| PostgreSQL Type | Converted MySQL / MariaDB Type |
-| :--- | :--- |
-| `character varying(N)` / `varchar` | `varchar(N)` |
-| `character varying` (no length) | `varchar(255)` |
-| `character(N)` / `char(N)` | `char(N)` |
-| `uuid` | `char(36)` |
-| `boolean DEFAULT false` | `tinyint(1) NOT NULL DEFAULT 0` |
-| `boolean DEFAULT true` | `tinyint(1) NOT NULL DEFAULT 1` |
-| `numeric(P, S)` / `decimal` | `decimal(P, S)` |
-| `integer` / `int4` | `int(11)` |
-| `smallint` / `int2` | `smallint(6)` |
-| `bigint` / `int8` | `bigint(20)` |
-| `serial` / `bigserial` | `int(11)` / `bigint(20) AUTO_INCREMENT` |
-| `json` / `jsonb` | `longtext` with `CHECK (json_valid(...))` |
-| `timestamp(0) without time zone` | `timestamp NULL DEFAULT NULL` |
-| `double precision` / `real` | `double` / `float` |
+**PGMY** is a fast, zero-dependency command-line migration tool that transforms PostgreSQL database DDL dumps (`pg_dump`) into clean, valid, and fully compatible MySQL and MariaDB SQL scripts.
+
+It parses schema definitions using Python's standard library to automatically rewrite data types, sequence linkages (`AUTO_INCREMENT`), primary keys, unique constraints, foreign keys, table indexes, timestamp formats, and JSON validation checks.
 
 ---
 
-## Quick Start
+## Quick Start (CLI)
 
-### 1. Requirements
-- **Python 3.8+** (no `pip install` needed).
+No third-party packages or installations required. PGMY runs directly with standard Python 3.8+:
 
-### 2. Export your PostgreSQL Schema
-Export a **schema-only** dump from PostgreSQL using `pg_dump`:
+### 1. Basic Conversion
+Convert any PostgreSQL `.sql` dump into a MySQL-compatible script:
+
 ```bash
-pg_dump -U postgres --schema-only -d my_postgres_db > postgres_dump.sql
+py pgmy.py postgres_schema.sql
 ```
+*Output: `postgres_schema_mysql.sql` generated in the same directory.*
 
-### 3. Convert to MySQL
-Run the converter script:
+### 2. Custom Output Path
+Specify a custom destination file:
+
 ```bash
-# Specify input and output filenames
-python pg_to_mysql.py postgres_dump.sql mysql_schema.sql
-
-# Or let it auto-name the output (creates postgres_dump_mysql.sql)
-python pg_to_mysql.py postgres_dump.sql
-```
-
-### 4. Import into MySQL / MariaDB
-```bash
-mysql -u root -p my_mysql_db < mysql_schema.sql
+py pgmy.py input_pg_dump.sql output_mysql_schema.sql
 ```
 
 ---
 
-## 📁 Repository Structure
+## Step-by-Step Migration Guide
+
+### 1. Export Schema from PostgreSQL
+Export a clean, schema-only DDL dump from your PostgreSQL database using `pg_dump`:
+
+```bash
+pg_dump -s -O -x -U my_user -d my_database -f schema_pg.sql
+```
+
+- `-s` (`--schema-only`): DDL table definitions, sequences, indexes, and constraints.
+- `-O` (`--no-owner`): Excludes PostgreSQL owner statements.
+- `-x` (`--no-privileges`): Excludes PostgreSQL privilege statements.
+
+### 2. Convert with PGMY
+Run PGMY on the exported dump:
+
+```bash
+py pgmy.py schema_pg.sql schema_mysql.sql
+```
+
+### 3. Import into MySQL or MariaDB
+Import the generated MySQL script into your database:
+
+```bash
+# MySQL Command Line
+mysql -u root -p my_target_database < schema_mysql.sql
+```
+
+Or open **phpMyAdmin** -> select your target database -> click **Import** -> select `schema_mysql.sql` -> click **Go**.
+
+---
+
+## Data Type Conversion Matrix
+
+| PostgreSQL Type | Converted MySQL / MariaDB Type | Conversion Details |
+| :--- | :--- | :--- |
+| `serial` / `bigserial` | `int(11)` / `bigint(20) AUTO_INCREMENT` | Automatically mapped to primary key auto-increment |
+| `nextval('seq'::regclass)` | `AUTO_INCREMENT` | Sequence linkage resolved to MySQL column modifier |
+| `character varying(N)` | `varchar(N)` | Length preserved |
+| `character varying` | `varchar(255)` | Standard default length assigned |
+| `character(N)` / `char(N)` | `char(N)` | Fixed character length preserved |
+| `uuid` | `char(36)` | Strips `gen_random_uuid()` / `uuid_generate_v4()` |
+| `boolean DEFAULT false` | `tinyint(1) NOT NULL DEFAULT 0` | Standard MySQL boolean numeric representation |
+| `boolean DEFAULT true` | `tinyint(1) NOT NULL DEFAULT 1` | Standard MySQL boolean numeric representation |
+| `numeric(P, S)` / `decimal` | `decimal(P, S)` | Exact precision and scale preserved |
+| `json` / `jsonb` | `longtext` | Added `CHECK (json_valid(...))` constraint |
+| `timestamp without time zone` | `timestamp NULL DEFAULT NULL` | Standardized datetime compatibility |
+| `integer` / `int4` | `int(11)` | Standard integer |
+| `smallint` / `int2` | `smallint(6)` | Small integer |
+| `bigint` / `int8` | `bigint(20)` | Big integer |
+| `double precision` | `double` | Double precision float |
+| `real` | `float` | Single precision float |
+| `::character varying`, `::numeric` | *(Removed)* | All PostgreSQL casting syntax cleanly stripped |
+
+---
+
+## Project Structure
 
 ```text
-├── pg_to_mysql.py    # Main converter script
-├── README.md         # Documentation
-└── LICENSE           # MIT License
+pgmy/
+├── icon.ico              Windows icon asset
+├── icon.png              High-resolution PNG mascot logo
+├── icon.svg              Vector mascot artwork
+├── pgmy.py               Core CLI conversion engine
+├── README.md             Documentation & usage guide
+├── LICENSE               MIT License
+└── .gitignore            Git configuration
 ```
 
 ---
 
-## 📝 License
+## License
 
 This project is open-source and available under the [MIT License](LICENSE).
