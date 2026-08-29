@@ -11,21 +11,54 @@
     <img src="https://img.shields.io/badge/dependencies-zero-brightgreen" alt="Zero Dependencies">
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f39c12" alt="MIT License"></a>
   </p>
+
+  <p>
+    <a href="#what-is-pgmy">Overview</a> &bull;
+    <a href="#desktop-gui">Desktop GUI</a> &bull;
+    <a href="#quick-start-cli">CLI Usage</a> &bull;
+    <a href="#step-by-step-migration-guide">Migration Guide</a> &bull;
+    <a href="#data-type-conversion-matrix">Type Matrix</a> &bull;
+    <a href="#project-structure">Structure</a>
+  </p>
 </div>
 
 ---
 
 ## What is PGMY?
 
-**PGMY** is a fast, zero-dependency command-line migration tool that transforms PostgreSQL database DDL dumps (`pg_dump`) into clean, valid, and fully compatible MySQL and MariaDB SQL scripts.
+**PGMY** is a fast, zero-dependency migration tool that transforms PostgreSQL database DDL dumps (`pg_dump`) into clean, valid, and fully compatible MySQL and MariaDB SQL scripts.
 
 It parses schema definitions using Python's standard library to automatically rewrite data types, sequence linkages (`AUTO_INCREMENT`), primary keys, unique constraints, foreign keys, table indexes, timestamp formats, and JSON validation checks.
 
 ---
 
+## Desktop GUI
+
+PGMY includes a native desktop graphical interface built with Python's standard Tkinter library. It requires zero external pip packages.
+
+### Launch GUI
+- **Direct Double-Click (No terminal needed):**
+  Simply double-click [`pgmyUI.pyw`](pgmyUI.pyw) in File Explorer. It opens immediately like a native desktop app with zero console/terminal popup.
+- **Run via Terminal (Windowless mode on Windows):**
+  ```bash
+  py pgmyUI.pyw
+  ```
+- **Standard Python Execution:**
+  ```bash
+  py pgmyUI.py
+  ```
+
+### GUI Features
+- **Open .sql Files:** Load PostgreSQL schema dumps directly into the editor.
+- **Paste DDL:** Paste raw SQL snippets straight into the input pane.
+- **Side-by-Side View:** Compare the input PostgreSQL schema and generated MySQL DDL in real time.
+- **1-Click Actions:** Convert instantly, copy output to clipboard, or save directly to a `.sql` file.
+
+---
+
 ## Quick Start (CLI)
 
-No third-party packages or installations required. PGMY runs directly with standard Python 3.8+:
+For terminal users, batch jobs, and automated migration scripts:
 
 ### 1. Basic Conversion
 Convert any PostgreSQL `.sql` dump into a MySQL-compatible script:
@@ -58,7 +91,7 @@ pg_dump -s -O -x -U my_user -d my_database -f schema_pg.sql
 - `-x` (`--no-privileges`): Excludes PostgreSQL privilege statements.
 
 ### 2. Convert with PGMY
-Run PGMY on the exported dump:
+Run PGMY using either the Desktop GUI or the CLI:
 
 ```bash
 py pgmy.py schema_pg.sql schema_mysql.sql
@@ -108,6 +141,8 @@ pgmy/
 ├── icon.png              High-resolution PNG mascot logo
 ├── icon.svg              Vector mascot artwork
 ├── pgmy.py               Core CLI conversion engine
+├── pgmyUI.py             Desktop GUI application (Tkinter)
+├── pgmyUI.pyw            Desktop GUI launcher (Windowless / No console)
 ├── README.md             Documentation & usage guide
 ├── LICENSE               MIT License
 └── .gitignore            Git configuration
