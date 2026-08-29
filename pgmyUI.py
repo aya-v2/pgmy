@@ -19,7 +19,7 @@ class PgToMysqlGUI(tk.Tk):
         self.minsize(750, 520)
 
         # Set Window Icon if exists
-        icon_path = Path(__file__).parent / "icon.png"
+        icon_path = Path(__file__).parent / "img" / "icon.png"
         if icon_path.exists():
             try:
                 self.icon_image = tk.PhotoImage(file=str(icon_path))
