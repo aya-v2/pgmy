@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="icon.svg" width="128" height="128" alt="PGMY Logo">
+  <img src="img/icon.svg" width="128" height="128" alt="PGMY Logo">
   <h1>PGMY</h1>
   <p><b>PostgreSQL to MySQL / MariaDB Schema Converter</b></p>
 
@@ -137,9 +137,10 @@ Or open **phpMyAdmin** -> select your target database -> click **Import** -> sel
 
 ```text
 pgmy/
-├── icon.ico              Windows icon asset
-├── icon.png              High-resolution PNG mascot logo
-├── icon.svg              Vector mascot artwork
+├── img/
+│   ├── icon.ico          Windows icon asset
+│   ├── icon.png          High-resolution PNG mascot logo
+│   └── icon.svg          Vector mascot artwork
 ├── pgmy.py               Core CLI conversion engine
 ├── pgmyUI.py             Desktop GUI application (Tkinter)
 ├── pgmyUI.pyw            Desktop GUI launcher (Windowless / No console)
