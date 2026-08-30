@@ -197,7 +197,8 @@ pgmy/
 ├── img/
 │   ├── icon.ico          Windows icon asset
 │   ├── icon.png          High-resolution PNG mascot logo
-│   └── icon.svg          Vector mascot artwork
+│   ├── icon.svg          Vector mascot artwork
+│   └── setup.png         Inno Setup installer wizard artwork
 ├── pgmy.py               Core CLI conversion engine
 ├── pgmyUI.py             Desktop GUI application (Tkinter)
 ├── pgmyUI.pyw            Desktop GUI launcher (Windowless / No console)
