@@ -5,7 +5,7 @@
 #define MyAppFullName "PGMY - PostgreSQL to MySQL Converter"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "PGMY Team"
-#define MyAppURL "https://github.com"
+#define MyAppURL "https://github.com/aya-v2/pgmy"
 #define MyAppExeName "pgmy.exe"
 
 [Setup]
@@ -18,11 +18,15 @@ AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
 DefaultDirName={autopf}\{#MyAppName}
 DisableProgramGroupPage=yes
+DisableWelcomePage=no
 LicenseFile=LICENSE
 PrivilegesRequired=lowest
 OutputDir=dist_installer
 OutputBaseFilename=PGMY_Setup_v1.0.0
 SetupIconFile=img\icon.ico
+WizardImageFile=img\setup.png
+WizardSmallImageFile=img\icon.png
+WizardImageStretch=yes
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
@@ -38,6 +42,7 @@ Source: "dist\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "img\icon.ico"; DestDir: "{app}\img"; Flags: ignoreversion
 Source: "img\icon.png"; DestDir: "{app}\img"; Flags: ignoreversion
 Source: "img\icon.svg"; DestDir: "{app}\img"; Flags: ignoreversion
+Source: "img\setup.png"; DestDir: "{app}\img"; Flags: ignoreversion
 Source: "README.md"; DestDir: "{app}"; Flags: isreadme
 
 [Icons]
