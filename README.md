@@ -4,6 +4,7 @@
   <p><b>PostgreSQL to MySQL / MariaDB Schema Converter</b></p>
 
   <p>
+    <img src="https://img.shields.io/badge/windows-installer%20%26%20portable-0078D4?logo=windows&logoColor=white" alt="Windows">
     <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white" alt="Python 3.8+"></a>
     <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/postgresql-12%2B-336791?logo=postgresql&logoColor=white" alt="PostgreSQL"></a>
     <a href="https://www.mysql.com/"><img src="https://img.shields.io/badge/mysql-5.7%20%7C%208.0%2B-00758F?logo=mysql&logoColor=white" alt="MySQL"></a>
@@ -14,10 +15,12 @@
 
   <p>
     <a href="#what-is-pgmy">Overview</a> &bull;
-    <a href="#desktop-gui">Desktop GUI</a> &bull;
+    <a href="#windows-app--installer">Windows App</a> &bull;
+    <a href="#desktop-gui-python">Desktop GUI</a> &bull;
     <a href="#quick-start-cli">CLI Usage</a> &bull;
     <a href="#step-by-step-migration-guide">Migration Guide</a> &bull;
     <a href="#data-type-conversion-matrix">Type Matrix</a> &bull;
+    <a href="#build-from-source">Build Suite</a> &bull;
     <a href="#project-structure">Structure</a>
   </p>
 </div>
@@ -28,13 +31,31 @@
 
 **PGMY** is a fast, zero-dependency migration tool that transforms PostgreSQL database DDL dumps (`pg_dump`) into clean, valid, and fully compatible MySQL and MariaDB SQL scripts.
 
-It parses schema definitions using Python's standard library to automatically rewrite data types, sequence linkages (`AUTO_INCREMENT`), primary keys, unique constraints, foreign keys, table indexes, timestamp formats, and JSON validation checks.
+It parses schema definitions to automatically rewrite data types, sequence linkages (`AUTO_INCREMENT`), primary keys, unique constraints, foreign keys, table indexes, timestamp formats, and JSON validation checks.
+
+> Note: Working on a web interface, gotta make a javascript engine so the database conversion happens on the client-side.
 
 ---
 
-## Desktop GUI
+## Windows App & Installer
 
-PGMY includes a native desktop graphical interface built with Python's standard Tkinter library. It requires zero external pip packages.
+For Windows users who want a ready-to-use desktop app without needing Python installed:
+
+### 1. Portable Executable (`pgmy.exe`)
+- Single standalone `.exe` file.
+- Runs immediately on any Windows machine with zero installation or setup wizard.
+- No Python runtime or third-party dependencies required.
+
+### 2. Windows Setup Wizard (`PGMY_Setup_v1.0.0.exe`)
+- Traditional Windows installer built with Inno Setup 7.
+- Creates Start Menu shortcuts and a Desktop Shortcut named **PGMY - PostgreSQL to MySQL Converter**.
+- Includes a clean Windows uninstaller.
+
+---
+
+## Desktop GUI (Python)
+
+If you have Python installed, PGMY includes a native desktop interface built with Python's standard Tkinter library:
 
 ### Launch GUI
 - **Direct Double-Click (No terminal needed):**
@@ -91,7 +112,7 @@ pg_dump -s -O -x -U my_user -d my_database -f schema_pg.sql
 - `-x` (`--no-privileges`): Excludes PostgreSQL privilege statements.
 
 ### 2. Convert with PGMY
-Run PGMY using either the Desktop GUI or the CLI:
+Run PGMY using the Windows App, Desktop GUI, or CLI:
 
 ```bash
 py pgmy.py schema_pg.sql schema_mysql.sql
@@ -133,6 +154,31 @@ Or open **phpMyAdmin** -> select your target database -> click **Import** -> sel
 
 ---
 
+## Build from Source
+
+You can compile the portable `.exe` and the Inno Setup installer wizard locally:
+
+### Build Commands:
+- **Build Both (Portable .exe + Setup Installer):**
+  ```bash
+  py build_exe.py
+  ```
+- **Build Portable `.exe` Alone:**
+  ```bash
+  py build_exe.py --exe-only
+  ```
+- **Build Setup Installer Alone:**
+  ```bash
+  py build_exe.py --installer
+  ```
+
+### Inno Setup GUI Build:
+1. Open the Inno Setup Compiler application.
+2. Open [`installer.iss`](installer.iss).
+3. Click **Build** -> **Compile** (or press `Ctrl+F9`).
+
+---
+
 ## Project Structure
 
 ```text
@@ -144,6 +190,8 @@ pgmy/
 ├── pgmy.py               Core CLI conversion engine
 ├── pgmyUI.py             Desktop GUI application (Tkinter)
 ├── pgmyUI.pyw            Desktop GUI launcher (Windowless / No console)
+├── build_exe.py          Automated .exe & Inno Setup build script
+├── installer.iss         Inno Setup 7 configuration script
 ├── README.md             Documentation & usage guide
 ├── LICENSE               MIT License
 └── .gitignore            Git configuration
