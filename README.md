@@ -1,9 +1,16 @@
 <div align="center">
-  <img src="img/icon.svg" width="128" height="128" alt="PGMY Logo">
-  <h1>PGMY</h1>
-  <p><b>PostgreSQL to MySQL / MariaDB Schema Converter</b></p>
+  <table>
+    <tr>
+      <td><img src="img/icon.svg" width="64" height="64" alt="PGMY Logo"></td>
+      <td>
+        <h1>PGMY</h1>
+        <p><b>PostgreSQL to MySQL / MariaDB Schema Converter</b></p>
+      </td>
+    </tr>
+  </table>
 
   <p>
+    <a href="https://github.com/aya-v2/pgmy/releases"><img src="https://img.shields.io/badge/release-v1.0.0-8A2BE2?logo=github" alt="Release v1.0.0"></a>
     <img src="https://img.shields.io/badge/windows-installer%20%26%20portable-0078D4?logo=windows&logoColor=white" alt="Windows">
     <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white" alt="Python 3.8+"></a>
     <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/postgresql-12%2B-336791?logo=postgresql&logoColor=white" alt="PostgreSQL"></a>
@@ -39,17 +46,21 @@ It parses schema definitions to automatically rewrite data types, sequence linka
 
 ## Windows App & Installer
 
-For Windows users who want a ready-to-use desktop app without needing Python installed:
+For Windows users who want a ready-to-use desktop application with zero Python setup required:
 
-### 1. Portable Executable (`pgmy.exe`)
-- Single standalone `.exe` file.
-- Runs immediately on any Windows machine with zero installation or setup wizard.
-- No Python runtime or third-party dependencies required.
-
-### 2. Windows Setup Wizard (`PGMY_Setup_v1.0.0.exe`)
+### 1. Windows Setup Wizard ([`PGMY_Setup_v1.0.0.exe`](https://github.com/aya-v2/pgmy/releases/latest/download/PGMY_Setup_v1.0.0.exe))
 - Traditional Windows installer built with Inno Setup 7.
 - Creates Start Menu shortcuts and a Desktop Shortcut named **PGMY - PostgreSQL to MySQL Converter**.
 - Includes a clean Windows uninstaller.
+- **[Download Installer (PGMY_Setup_v1.0.0.exe)](https://github.com/aya-v2/pgmy/releases/latest/download/PGMY_Setup_v1.0.0.exe)**
+
+### 2. Standalone Portable Executable ([`pgmy.exe`](https://github.com/aya-v2/pgmy/releases/latest/download/pgmy.exe))
+- Single standalone `.exe` file.
+- Runs immediately on any Windows machine with zero installation or setup wizard.
+- No Python runtime or third-party dependencies required.
+- **[Download Portable Executable (pgmy.exe)](https://github.com/aya-v2/pgmy/releases/latest/download/pgmy.exe)**
+
+*(You can also find all release assets on the [GitHub Releases page](https://github.com/aya-v2/pgmy/releases).)*
 
 ---
 
