@@ -5,6 +5,7 @@
     <p><b>PostgreSQL to MySQL / MariaDB Schema Converter</b></p>
 
   <p>
+    <a href="https://aya-v2.github.io/pgmy/"><img src="https://img.shields.io/badge/web-github%20pages-E34F26?logo=html5&logoColor=white" alt="Web App"></a>
     <a href="https://github.com/aya-v2/pgmy/releases"><img src="https://img.shields.io/badge/release-v1.0.0-8A2BE2?logo=github" alt="Release v1.0.0"></a>
     <img src="https://img.shields.io/badge/windows-installer%20%26%20portable-0078D4?logo=windows&logoColor=white" alt="Windows">
     <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white" alt="Python 3.8+"></a>
@@ -18,6 +19,7 @@
 
   <p>
     <a href="#what-is-pgmy">Overview</a> &bull;
+    <a href="#web-app-instant">Web App</a> &bull;
     <a href="#windows-app--installer">Windows App</a> &bull;
     <a href="#desktop-gui-python">Desktop GUI</a> &bull;
     <a href="#quick-start-cli">CLI Usage</a> &bull;
@@ -32,11 +34,23 @@
 
 ## What is PGMY?
 
-**PGMY** is a fast, zero-dependency migration tool that transforms PostgreSQL database DDL dumps (`pg_dump`) into clean, valid, and fully compatible MySQL and MariaDB SQL scripts.
+**PGMY** is a fast, zero-dependency migration suite that transforms PostgreSQL database DDL dumps (`pg_dump`) into clean, valid, and fully compatible MySQL and MariaDB SQL scripts.
 
 It parses schema definitions to automatically rewrite data types, sequence linkages (`AUTO_INCREMENT`), primary keys, unique constraints, foreign keys, table indexes, timestamp formats, and JSON validation checks.
 
-> Note: Working on a web interface, gotta make a javascript engine so the database conversion happens on the client-side.
+---
+
+## Web App (Instant)
+
+Run PGMY directly in your browser with zero installation or setup:
+
+### **[Launch PGMY Web App (aya-v2.github.io/pgmy)](https://aya-v2.github.io/pgmy/)**
+
+- **100% Client-Side:** Schema conversions happen entirely in your browser. No data is sent over the network.
+- **Drag & Drop .sql Upload:** Drag any PostgreSQL `.sql` dump file into the browser to load and convert instantly.
+- **1-Click Actions:** Copy converted MySQL DDL to clipboard or download as a `.sql` file.
+- **Keyboard Shortcuts:** Press `Ctrl + Enter` (or `Cmd + Enter`) to convert immediately.
+- **Themes:** Supports Light and Dark modes.
 
 ---
 
@@ -119,7 +133,7 @@ pg_dump -s -O -x -U my_user -d my_database -f schema_pg.sql
 - `-x` (`--no-privileges`): Excludes PostgreSQL privilege statements.
 
 ### 2. Convert with PGMY
-Run PGMY using the Windows App, Desktop GUI, or CLI:
+Run PGMY using the Web App, Windows App, Desktop GUI, or CLI:
 
 ```bash
 py pgmy.py schema_pg.sql schema_mysql.sql
@@ -194,7 +208,12 @@ pgmy/
 │   ├── icon.ico          Windows icon asset
 │   ├── icon.png          High-resolution PNG mascot logo
 │   ├── icon.svg          Vector mascot artwork
+│   ├── mysql.svg         MySQL logo vector
+│   ├── postgre.svg       PostgreSQL logo vector
 │   └── setup.png         Inno Setup installer wizard artwork
+├── js/
+│   └── app.js            Client-side conversion engine & UI logic
+├── index.html            Web application (GitHub Pages)
 ├── pgmy.py               Core CLI conversion engine
 ├── pgmyUI.py             Desktop GUI application (Tkinter)
 ├── pgmyUI.pyw            Desktop GUI launcher (Windowless / No console)
