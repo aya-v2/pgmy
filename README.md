@@ -1,13 +1,8 @@
-<div align="center">
-  <table>
-    <tr>
-      <td><img src="img/icon.svg" width="64" height="64" alt="PGMY Logo"></td>
-      <td>
-        <h1>PGMY</h1>
-        <p><b>PostgreSQL to MySQL / MariaDB Schema Converter</b></p>
-      </td>
-    </tr>
-  </table>
+<div align="left">
+  <div>
+    <img src="img/icon.svg" width="128" height="128" align="left" alt="PGMY Logo">
+    <h1>PGMY</h1>
+    <p><b>PostgreSQL to MySQL / MariaDB Schema Converter</b></p>
 
   <p>
     <a href="https://github.com/aya-v2/pgmy/releases"><img src="https://img.shields.io/badge/release-v1.0.0-8A2BE2?logo=github" alt="Release v1.0.0"></a>
@@ -19,6 +14,7 @@
     <img src="https://img.shields.io/badge/dependencies-zero-brightgreen" alt="Zero Dependencies">
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f39c12" alt="MIT License"></a>
   </p>
+</div>
 
   <p>
     <a href="#what-is-pgmy">Overview</a> &bull;
